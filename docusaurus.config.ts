@@ -3,14 +3,14 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'GeorgeV22 Docs',
+  title: 'ShulkerLabs Docs',
   tagline: 'Dinosaurs are cool',
   favicon: 'img/favicon.ico',
 
-  url: 'https://docs.georgev22.com/',
+  url: 'https://docs.shulkerlabs.com/',
   baseUrl: '/',
-  projectName: 'georgev220.github.io',
-  organizationName: 'GeorgeV220',
+  projectName: 'shulkerlabs.github.io',
+  organizationName: 'ShulkerLabs',
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
@@ -47,7 +47,7 @@ const config: Config = {
 
   themeConfig: {
     navbar: {
-      title: "GeorgeV22's Docs",
+      title: "ShulkerLabs' Docs",
       items: [
         {
           type: 'docSidebar',
@@ -57,7 +57,7 @@ const config: Config = {
         },
         {to: '/blog', label: 'Blog', position: 'left'},
         {
-          href: 'https://github.com/GeorgeV220/',
+          href: 'https://github.com/ShulkerLabs/',
           label: 'GitHub',
           position: 'right',
         },
@@ -93,12 +93,12 @@ const config: Config = {
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/GeorgeV220/',
+              href: 'https://github.com/ShulkerLabs/',
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} GeorgeV22. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} ShulkerLabs. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,

@@ -26,7 +26,7 @@ function HeroSection() {
                         {siteConfig.title}
                     </Heading>
                     <p className={styles.heroSubtitle}>
-                        Quality Minecraft Plugins by GeorgeV22
+                        Quality Minecraft Plugins by ShulkerLabs
                     </p>
                 </div>
             </div>
@@ -66,7 +66,7 @@ export default function Home(): ReactNode {
     return (
         <Layout
             title={siteConfig.title}
-            description="Documentation for GeorgeV22's Minecraft plugins">
+            description="Documentation for ShulkerLabs' Minecraft plugins">
             <HeroSection />
             <main>
                 <PluginGrid />
