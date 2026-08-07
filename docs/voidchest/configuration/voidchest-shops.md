@@ -9,6 +9,9 @@ sidebar_position: 4
 
 Configure sellable items and prices for your VoidChest type.  
 **File Location**: `plugins/VoidChest/shops/<type>.json` (e.g., `default.json`, `premium.json`).
+:::note  
+It is better to use in-game commands to manage shops instead of manually editing the files.
+:::
 
 ---
 
