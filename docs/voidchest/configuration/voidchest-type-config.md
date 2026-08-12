@@ -16,7 +16,8 @@ VoidChest configurations are stored in:
 ./plugins/VoidChest/voidchests/
 ```
 
-By default, VoidChest includes a `default.yml` configuration. You can create custom VoidChest types by copying this file and renaming it.
+By default, VoidChest includes a `default.yml` configuration. You can create custom VoidChest types by copying this file
+and renaming it.
 
 Example:
 
@@ -39,8 +40,6 @@ Each configuration can have its own:
 
 This allows you to create different VoidChest tiers with unique behavior.
 
----
-
 # Mechanics
 
 The `Mechanics` section controls the main functionality of a VoidChest.
@@ -52,8 +51,6 @@ Mechanics:
   block: CHEST
   booster: 1.0
 ```
-
----
 
 ## Block
 
@@ -70,8 +67,6 @@ block: BARREL
 ```
 
 Players will place and interact with the VoidChest using this block.
-
----
 
 ## Booster
 
@@ -95,8 +90,6 @@ booster: 2.0
 
 A `2.0` booster doubles the generated income.
 
----
-
 # Interaction Behavior
 
 VoidChests can perform different actions when a player interacts with them.
@@ -104,13 +97,11 @@ VoidChests can perform different actions when a player interacts with them.
 Available actions:
 
 | Value       | Description                           |
-| ----------- | ------------------------------------- |
+|-------------|---------------------------------------|
 | `MENU`      | Opens the VoidChest menu              |
 | `CHEST`     | Opens the VoidChest storage inventory |
 | `CONTAINER` | Opens the block inventory             |
 | `NONE`      | No action is performed                |
-
----
 
 ## Shift Right Click
 
@@ -126,8 +117,6 @@ Example:
 shift click open: MENU
 ```
 
----
-
 ## Right Click
 
 ```yaml
@@ -142,8 +131,6 @@ Example:
 right click open: CHEST
 ```
 
----
-
 # Offline Owner
 
 ```yaml
@@ -152,14 +139,7 @@ enable when owner offline: true
 
 Determines whether the VoidChest continues operating while its owner is offline.
 
-If this option is not specified, the value from:
-
-```text
-options.yml
-```
-will be used.
-
----
+If this option is not specified, the value from `config.yml` will be used.
 
 # VoidChest Links
 
@@ -179,8 +159,6 @@ links: true
 
 Players can connect nearby containers to the VoidChest depending on their link limit.
 
----
-
 # Protection Settings
 
 The `prevent` section controls restrictions related to placement and interaction.
@@ -193,8 +171,6 @@ prevent:
   voidchests near chests: false
 ```
 
----
-
 ## Prevent Chests Near VoidChests
 
 ```yaml
@@ -203,8 +179,6 @@ chest near voidchests: false
 
 Prevents players from placing normal chests close to VoidChests.
 
----
-
 ## Prevent VoidChests Near Chests
 
 ```yaml
@@ -212,8 +186,6 @@ voidchests near chests: false
 ```
 
 Prevents players from placing VoidChests near normal chests.
-
----
 
 ## Same Chunk Limit
 
@@ -225,8 +197,6 @@ Prevents multiple VoidChests from being placed inside the same chunk.
 
 Useful for preventing chunk-based farming setups.
 
----
-
 ## Creative Mode Protection
 
 ```yaml
@@ -234,8 +204,6 @@ creative mode interaction: true
 ```
 
 Blocks players in Creative mode from interacting with VoidChests.
-
----
 
 ## Explosion Protection
 
@@ -253,8 +221,6 @@ voidchest from exploding: true
 
 The VoidChest will survive explosions.
 
----
-
 # Breaking Settings
 
 The `break` section controls what happens when a player breaks a VoidChest.
@@ -268,12 +234,10 @@ break:
   failed other: true
 ```
 
----
-
 ## Available Options
 
 | Option            | Description                                                        |
-| ----------------- | ------------------------------------------------------------------ |
+|-------------------|--------------------------------------------------------------------|
 | `successful`      | Message/action when successfully breaking your own VoidChest       |
 | `permission deny` | Message/action when lacking break permission                       |
 | `failed other`    | Message/action when attempting to break another player's VoidChest |
@@ -295,7 +259,7 @@ store charge: false
 When enabled, the saved data is restored when the VoidChest is placed again.
 
 | Option           | Stores                              |
-| ---------------- | ----------------------------------- |
+|------------------|-------------------------------------|
 | `store stats`    | Generated money and item statistics |
 | `store upgrades` | Purchased upgrades                  |
 | `store charge`   | Remaining fuel time                 |
@@ -320,8 +284,6 @@ place:
   delay check: false
 ```
 
----
-
 ## Placement Limit
 
 ```yaml
@@ -338,8 +300,6 @@ limit: 1
 
 Players can only have one VoidChest of this type placed at a time.
 
----
-
 ## Placement Delay Check
 
 ```yaml
@@ -349,8 +309,6 @@ delay check: false
 Adds a small delay before checking placement restrictions.
 
 This can be useful on servers with many protection checks or integrations.
-
----
 
 # Default Features
 
@@ -365,8 +323,6 @@ chunk collector: true
 charge: true
 ```
 
----
-
 ## Auto Sell
 
 ```yaml
@@ -376,8 +332,6 @@ auto sell: true
 Automatically sells collected items when the VoidChest processes items.
 
 When disabled, players must manually sell items through the VoidChest menu.
-
----
 
 ## Purge Items
 
@@ -393,8 +347,6 @@ Example:
 * Item is disabled by filters
 * Item cannot be processed by the economy system
 
----
-
 ## Chunk Collector
 
 ```yaml
@@ -404,8 +356,6 @@ chunk collector: true
 Enables item collection from chunks.
 
 When enabled, the VoidChest can collect dropped items depending on the configured collector mode.
-
----
 
 ## Charge System
 
@@ -423,8 +373,6 @@ If disabled:
 * Charge upgrades are unavailable
 * The VoidChest runs permanently
 
----
-
 ## Holograms
 
 ```yaml
@@ -439,8 +387,6 @@ The hologram can display information such as:
 * Generated money
 * Remaining charge
 * Items sold
-
----
 
 ## Bank System
 
@@ -459,8 +405,6 @@ When disabled:
 
 * Money is sent directly to the player's balance
 
----
-
 # Options
 
 The `Options` section contains general VoidChest settings.
@@ -471,8 +415,6 @@ Example:
 Options:
   sell interval: 10
 ```
-
----
 
 # Sell Interval
 
@@ -492,8 +434,6 @@ sell interval: 60
 
 The VoidChest will process selling every 60 seconds.
 
----
-
 # Profit Calculator
 
 ```yaml
@@ -506,15 +446,13 @@ Defines which economy systems are used to calculate item prices.
 Available calculators:
 
 | Calculator       | Description                      |
-| ---------------- | -------------------------------- |
+|------------------|----------------------------------|
 | `VoidChest`      | Uses the built-in VoidChest shop |
 | `ShopGUIPlus`    | Uses ShopGUIPlus prices          |
 | `Essentials`     | Uses Essentials worth values     |
 | `CMI`            | Uses CMI economy values          |
 | `EconomyShopGUI` | Uses EconomyShopGUI prices       |
 | `DynamicShop`    | Uses DynamicShop prices          |
-
----
 
 ## Calculator Priority
 
@@ -544,8 +482,6 @@ ShopGUIPlus:1
 
 If both calculators have the same priority, VoidChest will use the calculator that provides the highest profit.
 
----
-
 # Sounds
 
 The `sound` section controls sounds played during VoidChest actions.
@@ -563,11 +499,9 @@ Available actions depend on the configured VoidChest events.
 Common examples:
 
 | Option  | Trigger                   |
-| ------- | ------------------------- |
+|---------|---------------------------|
 | `place` | When placing a VoidChest  |
 | `break` | When breaking a VoidChest |
-
----
 
 # Global Link Limit
 
@@ -587,8 +521,6 @@ Allows up to 10 linked containers.
 
 If an upgrade system is enabled, upgrade limits can override this value.
 
----
-
 # Force Disable Features
 
 These options disable specific features for all VoidChests of this type.
@@ -598,8 +530,6 @@ Example:
 ```yaml
 auto sell force disable: true
 ```
-
----
 
 ## Auto Sell
 
@@ -615,8 +545,6 @@ auto sell force disable: true
 
 Auto selling is disabled permanently.
 
----
-
 ## Purge Items
 
 ```yaml
@@ -625,8 +553,6 @@ purge items force disable: false
 
 When enabled, item purging cannot be used.
 
----
-
 ## Bank
 
 ```yaml
@@ -634,8 +560,6 @@ bank force disable: false
 ```
 
 When enabled, the bank system is unavailable.
-
----
 
 # ⛏️ Chunk Collector Settings
 
@@ -648,8 +572,6 @@ chunk collector:
   mode: CHUNK
 ```
 
----
-
 ## Collector Mode
 
 ```yaml
@@ -659,11 +581,9 @@ mode: CHUNK
 Available modes:
 
 | Mode          | Description                           |
-| ------------- | ------------------------------------- |
+|---------------|---------------------------------------|
 | `CHUNK`       | Collects items from the current chunk |
 | `BOUNDINGBOX` | Uses the range provided by upgrades   |
-
----
 
 ## Transfer Non-Sellable Items
 
@@ -681,8 +601,6 @@ When disabled:
 
 * Items remain untouched or are handled normally
 
----
-
 ## Filters
 
 ```yaml
@@ -692,8 +610,6 @@ filters: false
 Enables item filtering.
 
 When enabled, players can control which items the VoidChest accepts.
-
----
 
 # Charge Settings
 
@@ -707,8 +623,6 @@ charge:
   renewal time: 3600
   price: 20000
 ```
-
----
 
 ## Maximum Charge Time
 
@@ -726,8 +640,6 @@ Example:
 172800 seconds = 48 hours
 ```
 
----
-
 ## Renewal Time
 
 ```yaml
@@ -741,8 +653,6 @@ Example:
 ```
 3600 seconds = 1 hour
 ```
-
----
 
 ## Recharge Price
 
@@ -760,8 +670,6 @@ price: 50000
 
 Players pay 50,000 currency to add charge.
 
----
-
 # Hologram Settings
 
 The `hologram` section controls the appearance and content of VoidChest holograms.
@@ -773,8 +681,6 @@ hologram:
   height: 3.9
 ```
 
----
-
 ## Hologram Height
 
 ```yaml
@@ -784,8 +690,6 @@ height: 3.9
 Controls the vertical distance above the VoidChest block.
 
 Higher values move the hologram upwards.
-
----
 
 ## Hologram Text
 
@@ -810,12 +714,10 @@ text:
   - '&aMoney: %money%'
 ```
 
----
-
 ## Available Placeholders
 
 | Placeholder         | Description                |
-| ------------------- | -------------------------- |
+|---------------------|----------------------------|
 | `%owner%`           | VoidChest owner name       |
 | `%booster%`         | Current booster multiplier |
 | `%money%`           | Generated money            |
@@ -823,8 +725,6 @@ text:
 | `%items_purged%`    | Removed items              |
 | `%timeleft%`        | Remaining charge time      |
 | `%charge_hologram%` | Charge status display      |
-
----
 
 # Item Settings
 
@@ -838,8 +738,6 @@ item:
   lore:
     - '&7Automatically sells items'
 ```
-
----
 
 # Item Drop Behavior
 
@@ -864,8 +762,6 @@ When disabled:
 * The item drops naturally on the ground.
 * Normal Minecraft item pickup rules apply.
 
----
-
 # Item Name
 
 ```yaml
@@ -885,8 +781,6 @@ Example:
 ```yaml
 name: '<red><bold>Diamond VoidChest</bold></red>'
 ```
-
----
 
 # Item Lore
 
@@ -911,13 +805,9 @@ lore:
   - '&7Multiplier: &ax2'
 ```
 
----
-
 # Inventory Appearance
 
 Controls how VoidChest inventories are displayed.
-
----
 
 # Custom Inventory Name
 
@@ -947,8 +837,6 @@ Gold VoidChest
 
 as the inventory title.
 
----
-
 # Default Inventory Name
 
 ```yaml
@@ -975,8 +863,6 @@ or:
 inventory default name: "<gold><bold>Gold VoidChest</bold></gold>"
 ```
 
----
-
 # Inventory Lore
 
 ```yaml
@@ -1000,8 +886,6 @@ inventory lore:
   - '&7Items sold: &a%items_sold%'
 ```
 
----
-
 # 🔗 Link Inventory
 
 Controls the appearance of linked VoidChests inside the linking menu.
@@ -1013,14 +897,12 @@ inventory links lore:
   - '&7Location: %location_world%'
 ```
 
----
-
 # Link Inventory Placeholders
 
 The following placeholders are available:
 
 | Placeholder        | Description  |
-| ------------------ | ------------ |
+|--------------------|--------------|
 | `%location_world%` | World name   |
 | `%location_x%`     | X coordinate |
 | `%location_y%`     | Y coordinate |
@@ -1033,8 +915,6 @@ inventory links lore:
   - '&7World: &f%location_world%'
   - '&7Location: &f%x% %y% %z%'
 ```
-
----
 
 # Disabled Worlds
 
@@ -1075,8 +955,6 @@ Incorrect:
 disabled worlds:
   - Survival World
 ```
-
----
 
 # Complete Example Configuration
 
@@ -1286,12 +1164,10 @@ voidchests/
 Example differences:
 
 | Tier    | Booster | Links | Charge   |
-| ------- | ------- | ----- | -------- |
+|---------|---------|-------|----------|
 | Iron    | 1.0x    | 1     | 24 hours |
 | Gold    | 2.0x    | 5     | 48 hours |
 | Diamond | 5.0x    | 10    | 7 days   |
-
----
 
 ### Recommended Setup
 
