@@ -1,0 +1,160 @@
+---
+title: Item components
+description: Minecraft data components supported by MythicInventories items.
+---
+
+On top of the [item options](/mythicinventories/options/#item-options), any item can carry Minecraft's data components directly. All are optional.
+
+| Option | Value | Example |
+|---|---|---|
+| `max_stack_size` | number | `max_stack_size: 16` |
+| `max_damage` | number | `max_damage: 500` |
+| `damage` | number | `damage: 100` |
+| `map_id` | number | `map_id: 0` |
+| `repair_cost` | number | `repair_cost: 5` |
+| `enchantable` | number | `enchantable: 10` |
+| `ominous_bottle_amplifier` | number (0-4) | `ominous_bottle_amplifier: 2` |
+| `jukebox_playable` | namespaced key | `jukebox_playable: minecraft:cat` |
+| `note_block_sound` | namespaced key | `note_block_sound: minecraft:block.note_block.harp` |
+| `item_model` | namespaced key | `item_model: minecraft:diamond_sword` |
+| `tooltip_style` | namespaced key | `tooltip_style: minecraft:gold` |
+| `instrument` | namespaced key | `instrument: minecraft:ponder_goat_horn` |
+| `dyed_color` | hex color | `dyed_color: "#FF00AA"` |
+| `map_color` | hex color | `map_color: "#3355FF"` |
+| `item_name` | MiniMessage string | `item_name: "<gold>Excalibur"` |
+| `base_color` | dye color name | `base_color: red` |
+| `use_remainder` | material | `use_remainder: glass_bottle` |
+| `rarity` | `common` / `uncommon` / `rare` / `epic` | `rarity: epic` |
+| `map_post_processing` | `lock` / `scale` | `map_post_processing: lock` |
+| `enchantment_glint_override` | `true` / `false` | `enchantment_glint_override: true` |
+| `hide_additional_tooltip` | `true` / `false` | `hide_additional_tooltip: true` |
+| `hide_tooltip` | `true` / `false` | `hide_tooltip: true` |
+| `intangible_projectile` | `true` / `false` | `intangible_projectile: true` |
+| `glider` | `true` / `false` | `glider: true` |
+
+## Lists and maps
+
+```yaml
+recipes:
+  - minecraft:diamond_sword
+can_place_on:
+  - minecraft:stone
+can_break:
+  - minecraft:dirt
+enchantments:
+  sharpness: 5
+stored_enchantments:
+  sharpness: 5
+```
+
+## Everything else
+
+```yaml
+food:
+  nutrition: 4
+  saturation: 0.3
+  can_always_eat: false
+consumable:
+  consume_seconds: 1.6
+  animation: eat
+  sound: minecraft:entity.generic.eat
+  particles: true
+  effects:
+    - effect: regeneration
+      duration: 100
+      amplifier: 1
+use_cooldown:
+  seconds: 5
+  group: minecraft:my_cooldown_group
+damage_resistant:
+  damage_resistant: is_fire
+tool:
+  default_mining_speed: 1.0
+  damage_per_block: 1
+  rules:
+    - blocks: [minecraft:stone, minecraft:cobblestone]
+      speed: 8.0
+      correct_for_drops: true
+equippable:
+  slot: head
+  equip_sound: minecraft:item.armor.equip_generic
+  asset_id: minecraft:my_helmet
+  camera_overlay: minecraft:my_overlay
+  dispensable: true
+  swappable: true
+  damage_on_hurt: true
+repairable:
+  - minecraft:iron_ingot
+death_protection:
+  death_protection: true
+map_decorations:
+  home:
+    type: target_x
+    x: 0.5
+    z: 0.5
+    rotation: 0
+charged_projectiles:
+  - type: arrow
+    amount: 1
+bundle_contents:
+  - type: diamond
+    amount: 3
+potion_contents:
+  potion: healing
+  custom_color: "#FF0000"
+  custom_name: "Custom Potion"
+  custom_effects:
+    - effect: strength
+      duration: 200
+      amplifier: 0
+suspicious_stew_effects:
+  - effect: night_vision
+    duration: 200
+writable_book_content:
+  - "Page one"
+  - "Page two"
+written_book_content:
+  title: "My Book"
+  author: "Me"
+  generation: 0
+  pages:
+    - "<gold>Page one"
+trim:
+  material: redstone
+  pattern: sentry
+lodestone_tracker:
+  world: world
+  x: 0
+  y: 64
+  z: 0
+  tracked: true
+firework_explosion:
+  type: star
+  colors: ["#FF0000"]
+  fade_colors: ["#00FF00"]
+  flicker: true
+  trail: true
+fireworks:
+  flight_duration: 2
+  explosions:
+    - type: burst
+      colors: ["#0000FF"]
+profile:
+  name: bootdisk
+  uuid: 9e348208-3d89-42e2-a163-7418277a90c6
+  texture: "<base64 skin texture value>"
+banner_patterns:
+  - color: red
+    pattern: stripe_bottom
+pot_decorations:
+  back: minecraft:brick
+  left: minecraft:brick
+  right: minecraft:brick
+  front: minecraft:brick
+container:
+  - type: bread
+    amount: 5
+container_loot:
+  loot_table: minecraft:chests/simple_dungeon
+  seed: 0
+```

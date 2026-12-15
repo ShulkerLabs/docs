@@ -1,0 +1,111 @@
+---
+title: VoidChest Type (default.yml)
+description: Learn how to configure default settings for a specific type of VoidChest.
+---
+
+import ConfigViewer from '~/components/config/ConfigViewer.astro';
+import { FileTree } from '@astrojs/starlight/components';
+
+## Overview
+
+Each VoidChest type is configured using its own YAML file.
+
+VoidChest configurations are stored in:
+
+```text
+./plugins/VoidChest/voidchests/
+```
+
+By default, VoidChest includes a `default.yml` configuration. You can create custom VoidChest types by copying this file and renaming it.
+
+Example:
+
+```text
+default.yml
+gold.yml
+diamond.yml
+```
+
+Each configuration can have its own:
+
+- Block type
+- Selling behavior
+- Limits
+- Upgrades
+- Holograms
+- Economy settings
+- Protection rules
+- Appearance
+
+This allows you to create different VoidChest tiers with unique behavior.
+
+## Complete Example Configuration
+
+The following example creates a basic automatic selling VoidChest with:
+
+- A chest block as the VoidChest
+- 1.5x income multiplier
+- Automatic selling enabled
+- Fuel system enabled
+- Hologram enabled
+- Container linking enabled
+- Stored statistics/upgrades/charge
+- A 5 VoidChest placement limit
+
+Click any option to see what it does.
+
+<ConfigViewer file="voidchest/voidchest-type" filename="plugins/VoidChest/voidchests/default.yml" />
+
+### Result
+
+This configuration creates a VoidChest that:
+
+- Uses a chest block
+- Gives `1.5x` income
+- Works while the owner is offline
+- Automatically sells items
+- Removes invalid items
+- Requires charge/fuel
+- Supports container links
+- Saves progress when broken
+- Displays a hologram
+- Allows up to 5 placed VoidChests per player
+- Is disabled in the Nether and End
+
+## Configuration Tips
+
+### Creating Multiple VoidChest Types
+
+You can create different tiers by duplicating the configuration:
+
+<FileTree>
+- voidchests/
+  - default.yml
+  - iron.yml
+  - gold.yml
+  - diamond.yml
+</FileTree>
+
+Example differences:
+
+| Tier    | Booster | Links | Charge   |
+| ------- | ------- | ----- | -------- |
+| Iron    | 1.0x    | 1     | 24 hours |
+| Gold    | 2.0x    | 5     | 48 hours |
+| Diamond | 5.0x    | 10    | 7 days   |
+
+### Recommended Setup
+
+For public servers:
+
+```yaml
+auto sell: true
+charge: true
+purge items: true
+```
+
+This provides:
+
+- Automatic income generation
+- Controlled economy balancing
+- Protection against unwanted items

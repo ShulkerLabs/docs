@@ -1,0 +1,196 @@
+debug:
+  _default: false
+  _type: boolean
+  _description: Enables or disables debug mode. Set to `true` to enable detailed logging for troubleshooting.
+
+secret:
+  _default: "SECRET HERE"
+  _type: string
+  _description: A secret key used internally by the plugin. Keep this value private.
+  _note: Currently not used.
+
+locale:
+  _default: "en_US"
+  _type: string
+  _description: Sets the plugin language. Use valid locale codes (e.g., `en_US`, `fr_FR`).
+  _danger: Will be removed in a future release.
+
+load delay:
+  _default: 5
+  _type: integer (ticks)
+  _description: Delays plugin data loading (voidchests, player data, etc.) to ensure all worlds are fully loaded.
+  _note: The delay in **ticks** between plugin data loading and the first interaction with the plugin.
+  _tip: |
+    - Recommended range: `1` to `10`
+    - Setting `< 1` disables the delay (not recommended)
+
+save interval:
+  _default: 20
+  _type: integer (seconds)
+  _description: The interval in **seconds** between automatic saves of player and voidchest data. Reduces performance overhead by batching disk writes.
+  _danger: "**Note:** Data changes made within the interval are not saved until the next scheduled save. If the server crashes before that, data may be lost."
+
+experimental features:
+  _default: false
+  _type: boolean
+  _description: Enable or disable experimental plugin features.
+
+metrics:
+  _default: true
+  _type: boolean
+  _description: Toggles anonymous usage metrics reporting.
+
+discord:
+  _default: false
+  _type: boolean
+  _description: Enable integration with Discord, if supported.
+  _note: Currently not used.
+
+updater:
+  enabled:
+    _default: true
+    _type: boolean
+    _description: Enables automatic update checks for the plugin.
+
+commands:
+  _description: Enable or disable specific plugin commands.
+  voidchest:
+    _default: true
+    _type: boolean
+  voidchest admin:
+    _default: true
+    _type: boolean
+
+database:
+  _description: Defines the storage backend for plugin data.
+  type:
+    _default: "File"
+    _type: enum
+    _values: [File, SQLite, MySQL, PostgreSQL, MongoDB]
+    _description: Defines the storage backend for plugin data.
+    _caution: SQLite and remote databases are currently disabled due to data corruption. The code needs refactoring.
+  SQL:
+    host: "localhost"
+    port: 3306
+    user: "youruser"
+    password: "yourpassword"
+    database: "VoidChest"
+    users table name: "voidchest_users"
+    voidchests table name: "voidchest_voidchests"
+    SQLite file name: "voidchest"
+  MongoDB:
+    host: "localhost"
+    port: 27017
+    user: "youruser"
+    password: "yourpassword"
+    database: "voidchest"
+    users collection: "voidchest_users"
+    voidchest collection: "voidchest_voidchests"
+
+time format:
+  _description: Customize how time units are displayed in messages and GUIs.
+  second: second
+  seconds: seconds
+  minute: minute
+  minutes: minutes
+  hour: hour
+  hours: hours
+  day: day
+  days: days
+  invalid: Invalid
+
+money format:
+  _default: "##.####"
+  _type: string
+  _description: Define the numeric format for currency values.
+
+economy:
+  _description: |
+    Supported values: `Vault`, `TheNewEconomy`, `VoidChest`, `Custom`
+
+    `VoidChest` supports EXP only. Use `Custom` for advanced integrations.
+  charge:
+    _default: "Vault"
+    _values: [Vault, TheNewEconomy, VoidChest, Custom]
+  upgrades:
+    _default: "Vault"
+    _values: [Vault, TheNewEconomy, VoidChest, Custom]
+  payout:
+    _default: "Vault"
+    _values: [Vault, TheNewEconomy, VoidChest, Custom]
+
+void chest economy mode:
+  _default: "EXP"
+  _type: enum
+  _values: [EXP, LEVELS]
+  _description: Defines how EXP is used in the internal economy.
+  _tip: |
+    - `EXP`: Raw experience points
+    - `LEVELS`: Player levels
+
+stacker:
+  _default: "None"
+  _type: enum
+  _values: [None, WildStacker, SpaceStacker, RoseStacker, zItemStacker, CloudSpawners]
+  _description: Integrates with stacker plugins
+
+bank:
+  _default: "None"
+  _type: enum
+  _values: [None, SuperiorSkyblock2, FabledSkyBlock, SaberFactions, MysqlEconomyBank, RoyaleEconomy, Custom]
+  _description: Supports various bank plugins. Use `Custom` for manual implementations.
+
+bank tnt:
+  _default: "None"
+  _type: enum
+  _values: [None, SuperiorSkyblock2, FabledSkyBlock, SaberFactions, MysqlEconomyBank, RoyaleEconomy, Custom]
+  _description: Supports various bank plugins. Use `Custom` for manual implementations.
+
+hologram:
+  plugin:
+    _default: "None"
+    _type: enum
+    _values: [None, HolographicDisplays, Holograms, CMI, DecentHolograms, FancyHolograms]
+  update interval:
+    _default: 1
+    _type: integer (seconds)
+    _description: Updates holograms every `update interval` **seconds**.
+    _tip: The interval must be at least 1 second.
+
+ignore item meta:
+  _default: true
+  _type: boolean
+  _description: If true, ignores enchantments, custom names, and other item metadata during filtering.
+
+filter mode:
+  _default: "ALLOW"
+  _type: enum
+  _values: [ALLOW, DENY]
+  _tip: |
+    - `ALLOW`: Only items on the filter list are allowed.
+    - `DENY`: Items on the list are blocked.
+
+chunk see:
+  _description: Visual effect to show chunk boundaries—primarily for admin/debug use.
+  Y central: 0
+  Y up: 0
+  Y down: 0
+  effect:
+    type: "VILLAGER_HAPPY"
+    interval: 20
+
+sell message:
+  _description: Controls the display of sell messages in chat, including when players rejoin.
+  enabled:
+    _default: false
+    _type: boolean
+  interval:
+    _default: 60
+    _type: integer (seconds)
+    _tip: The interval is in **seconds**.
+  offline:
+    enabled:
+      _default: false
+      _type: boolean
+    message delay:
+      _default: 50

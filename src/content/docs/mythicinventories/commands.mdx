@@ -1,0 +1,19 @@
+---
+title: Commands & permissions
+description: MythicInventories commands and permissions.
+---
+
+| Command | Description | Permission | Aliases |
+| --- | --- | --- | --- |
+| `mythicinventoryopen <id> [player]` | Opens the specified inventory for yourself or a target player if specified. | `mythicinventories.open.<inventory_id>` | `mio`, `miopen`, `mythicio` |
+| `mythicinventoryreload` | Updates and reloads all inventories. | `mythicinventories.reload` | `mir`, `mireload`, `mythicireload` |
+
+## Permissions
+
+| Permission | Description |
+| --- | --- |
+| `mythicinventories.open` | Use `/mythicinventoryopen`. Each inventory also needs `mythicinventories.open.<inventory_id>` (granted by default). |
+| `mythicinventories.open.others` | Open an inventory for another player with `/mythicinventoryopen <inventory> <player>`. |
+| `mythicinventories.reload` | Use `/mythicinventoryreload`. |
+| `mythicinventories.mob.<inventory_id>` | Open a [mob inventory](/mythicinventories/mob-inventories/) whose `Access` is `PERMISSION`. |
+| `mythicinventories.mob.bypass` | Open any mob's inventory regardless of its Access setting. |

@@ -1,0 +1,33 @@
+---
+title: Commands & permissions
+description: BuildersWand commands and permission nodes.
+---
+
+## Commands
+
+| Command | Alias | Description |
+| --- | --- | --- |
+| `/builderswand` | `/bw` | Main command for the plugin, shows valid usage if run without arguments. |
+| `/builderswand reload` | `/bw reload` | Reloads wands from the configuration file into memory. |
+| `/builderswand list` | `/bw list` | Lists all wands currently configured in the plugin. |
+| `/builderswand give <wand> <player>` | `/bw give` | Gives the specified player the specified wand. |
+| `/builderswand storage list` | `/bw storage list` | Shows storage disk usage. |
+| `/builderswand storage inspect <uuid>` | `/bw storage inspect` | Opens a storage for administrative inspection. |
+| `/builderswand storage prune` | `/bw storage prune` | Removes only valid, empty, stale storage files. |
+
+The `storage` commands were added in 1.6.0.
+
+## Permissions
+
+| Permission | Description |
+| --- | --- |
+| `builderswand.admin` | Grants access to all admin commands and permissions. |
+| `builderswand.command` | Allows using the `/builderswand` command. |
+| `builderswand.use.<wand>` | Allows the player to use the specified wand. Has wildcard support (e.g., `builderswand.use.*` to allow all wands). |
+| `builderswand.give` | Allows the player to give wands to other players. |
+| `builderswand.reload` | Allows the player to reload the plugin configuration. |
+| `builderswand.list` | Allows the player to list all configured wands. |
+| `builderswand.storage.list` | Allows viewing wand storage disk usage summary. |
+| `builderswand.storage.inspect` | Allows viewing and editing a specific wand's storage contents by UUID. |
+| `builderswand.storage.prune` | Allows pruning stale wand storage files. |
+| `builderswand.notify.update` | Allows the player to receive update notifications. This is a configurable permission node. |

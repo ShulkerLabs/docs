@@ -1,0 +1,24 @@
+---
+import { themes, themeCss, DEFAULT_THEME, SYSTEM_DARK, SYSTEM_LIGHT } from '../../themes.mjs';
+
+const bases = Object.fromEntries(themes.map((t) => [t.id, t.base]));
+const config = { bases, def: DEFAULT_THEME, sysDark: SYSTEM_DARK, sysLight: SYSTEM_LIGHT };
+---
+
+<style is:inline set:html={themeCss()}></style>
+<script is:inline define:vars={{ config }}>
+	window.__siteTheme = config;
+	const prefersLight = matchMedia('(prefers-color-scheme: light)').matches;
+	let choice = null;
+	try {
+		choice = localStorage.getItem('site-theme');
+	} catch {}
+	let id;
+	if (choice === 'system') id = prefersLight ? config.sysLight : config.sysDark;
+	else if (choice && config.bases[choice]) id = choice;
+	else if (matchMedia('(prefers-contrast: more)').matches)
+		id = prefersLight ? 'high-contrast-light' : 'high-contrast-dark';
+	else id = config.def;
+	document.documentElement.dataset.palette = id;
+	document.documentElement.dataset.theme = config.bases[id];
+</script>

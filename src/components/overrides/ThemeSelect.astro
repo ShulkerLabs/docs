@@ -1,0 +1,126 @@
+---
+import { themes, DEFAULT_THEME } from '../../themes.mjs';
+
+const dark = themes.filter((t) => t.base === 'dark');
+const light = themes.filter((t) => t.base === 'light');
+---
+
+<site-theme-select>
+	<label class="theme-label" title="Color theme">
+		<span class="sr-only">Color theme</span>
+		<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-1.8a2 2 0 0 0-1.5 3.3c.6.7.3 2.7-2.7 2.7Z"></path>
+			<circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"></circle>
+			<circle cx="11" cy="6.8" r="1.3" fill="currentColor"></circle>
+			<circle cx="16" cy="8" r="1.3" fill="currentColor"></circle>
+		</svg>
+		<select autocomplete="off">
+			<optgroup label="Dark themes">
+				{dark.map((t) => <option value={t.id} selected={t.id === DEFAULT_THEME}>{t.label}</option>)}
+			</optgroup>
+			<optgroup label="Light themes">
+				{light.map((t) => <option value={t.id}>{t.label}</option>)}
+			</optgroup>
+			<optgroup label="Automatic">
+				<option value="system">Match system (Dark/Light)</option>
+			</optgroup>
+		</select>
+		<svg class="caret" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+			<path d="m6 9 6 6 6-6"></path>
+		</svg>
+	</label>
+</site-theme-select>
+
+<script is:inline>
+	(() => {
+		let v = null;
+		try {
+			v = localStorage.getItem('site-theme');
+		} catch {}
+		v = v || document.documentElement.dataset.palette;
+		document.querySelectorAll('site-theme-select select').forEach((s) => (s.value = v));
+	})();
+</script>
+
+<script>
+	const KEY = 'site-theme';
+	type Config = { bases: Record<string, 'dark' | 'light'>; sysDark: string; sysLight: string };
+	const config = (window as unknown as { __siteTheme: Config }).__siteTheme;
+
+	function resolve(choice: string): string {
+		if (choice === 'system') {
+			return matchMedia('(prefers-color-scheme: light)').matches ? config.sysLight : config.sysDark;
+		}
+		return config.bases[choice] ? choice : document.documentElement.dataset.palette!;
+	}
+
+	function apply(choice: string) {
+		const id = resolve(choice);
+		document.documentElement.dataset.palette = id;
+		document.documentElement.dataset.theme = config.bases[id];
+		document.querySelectorAll<HTMLSelectElement>('site-theme-select select').forEach((s) => (s.value = choice));
+	}
+
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+		if (localStorage.getItem(KEY) === 'system') apply('system');
+	});
+
+	class SiteThemeSelect extends HTMLElement {
+		connectedCallback() {
+			this.querySelector('select')?.addEventListener('change', (e) => {
+				const choice = (e.currentTarget as HTMLSelectElement).value;
+				try {
+					localStorage.setItem(KEY, choice);
+				} catch {}
+				apply(choice);
+			});
+		}
+	}
+	customElements.define('site-theme-select', SiteThemeSelect);
+</script>
+
+<style>
+	.theme-label {
+		position: relative;
+		display: flex;
+		align-items: center;
+		color: var(--sl-color-gray-2);
+	}
+	.theme-label:hover {
+		color: var(--sl-color-white);
+	}
+	.icon,
+	.caret {
+		position: absolute;
+		pointer-events: none;
+	}
+	.icon {
+		inset-inline-start: 0.5rem;
+	}
+	.caret {
+		inset-inline-end: 0.4rem;
+	}
+	select {
+		appearance: none;
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		color: inherit;
+		background-color: transparent;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+		padding-block: 0.4rem;
+		padding-inline: 1.9rem 1.6rem;
+		min-height: 2.25rem;
+		cursor: pointer;
+		max-width: 12rem;
+		text-overflow: ellipsis;
+	}
+	select:hover {
+		border-color: var(--sl-color-gray-3);
+	}
+	option,
+	optgroup {
+		background-color: var(--sl-color-bg-nav);
+		color: var(--sl-color-gray-1);
+	}
+</style>

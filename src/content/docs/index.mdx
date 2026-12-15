@@ -1,0 +1,44 @@
+---
+title: ShulkerLabs Docs
+description: Documentation for VoidChest, BuildersWand, MythicInventories and ItemBanner.
+template: splash
+head:
+  - tag: title
+    content: ShulkerLabs Docs
+hero:
+  title: ShulkerLabs Docs
+  tagline: Documentation for all ShulkerLabs plugins, including VoidChest, BuildersWand, MythicInventories and ItemBanner.
+  image:
+    file: ../../assets/logo.png
+    alt: ShulkerLabs logo
+---
+
+import { CardGrid } from '@astrojs/starlight/components';
+import ProjectCard from '~/components/ProjectCard.astro';
+
+<CardGrid>
+	<ProjectCard
+		title="VoidChest"
+		icon="star"
+		description="A special auto sell chest plugin. Create unique chests and get rich the smart way!"
+		href="/voidchest/"
+	/>
+	<ProjectCard
+		title="BuildersWand"
+		icon="pen"
+		description="A free, open-source solution that gives you, and your players, the power to build quickly."
+		href="/builderswand/"
+	/>
+	<ProjectCard
+		title="MythicInventories"
+		icon="list-format"
+		description="A simple way to go about generating inventories for MythicMobs."
+		href="/mythicinventories/"
+	/>
+	<ProjectCard
+		title="ItemBanner"
+		icon="padlock"
+		description="A free, open source item banning and kit making solution for your server!"
+		href="/itembanner/"
+	/>
+</CardGrid>

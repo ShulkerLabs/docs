@@ -1,0 +1,85 @@
+config_version:
+  _default: "1.6.0"
+  _description: Used to check if the file is outdated and needs to be updated.
+  _danger: "**Do not edit this line!**"
+
+prefix:
+  _default: "&7[&bBuildersWand&7] &r"
+  _type: string
+
+command:
+  usage:
+    _default: "&cUsage: /builderswand <reload|list|give|storage> <id> [player]"
+    _type: string
+    _description: "`<id>` and `[player]` are only needed for the give command."
+  reload:
+    success: "&aConfiguration has been reloaded."
+  no-wands: "&cNo wands found."
+  wand-not-found:
+    _default: "&cNo wand found with ID: {id}."
+    _description: "`{id}` is replaced with the wand ID."
+  wand-received:
+    _default: "&aYou received a {id} wand!"
+    _description: "`{id}` is replaced with the wand ID."
+  wand-given:
+    _default: "&aGave {id} to {player_name}."
+    _description: "`{id}` is replaced with the wand ID and `{player_name}` with the receiving player's name."
+  only-players: "&cOnly players can give wands to themselves."
+  wand-list: "&eWands: "
+  storage:
+    _since: "1.6.0"
+    unavailable: "&cWand storage is not enabled."
+    list-result:
+      _default: "&aStorage files: &e{total} &a(&e{empty} &aempty, &e{nonempty} &anon-empty) &a- &e{size} &aon disk. Oldest: &e{oldest}&a, newest: &e{newest}&a."
+      _description: "Shown by `/bw storage list`. `{total}`, `{empty}` and `{nonempty}` are file counts, `{size}` is the disk usage, `{oldest}` and `{newest}` are file ages."
+    list-failed: "&cStorage summary failed; see console."
+    inspect-unavailable:
+      _default: "&cStorage &e{uuid} &cis loading, unavailable, or does not exist. Retry shortly; check the UUID and console if it persists."
+      _description: "`{uuid}` is replaced with the storage UUID."
+  prune:
+    _since: "1.6.0"
+    result:
+      _default: "&aPruned &c{deleted} &aempty storage file(s). &c{stale} &astale but non-empty storage(s) found (left untouched)."
+      _description: "`{deleted}` is replaced with the number of deleted files and `{stale}` with the number of stale storages that still have items."
+    stale-list:
+      _default: "&7Stale non-empty storage UUIDs: &e{uuids}"
+      _description: "`{uuids}` is replaced with the list of storage UUIDs."
+    failed: "&cStorage pruning failed or maintenance is already running; see console."
+
+storage:
+  _since: "1.6.0"
+  in-use: "&cThis wand storage is already being edited."
+  title:
+    _default: "{name} Storage"
+    _description: "`{name}` is replaced with the wand's name."
+  unknown-title: "Unknown wand storage"
+  scroll-up: "&aScroll Up"
+  scroll-top: "&cAt the top"
+  scroll-down: "&aScroll Down"
+  scroll-bottom: "&cAt the bottom"
+
+wand:
+  storage-loading:
+    _default: "&eStorage is loading or busy. Please try again shortly."
+    _since: "1.6.0"
+  placing-blocks:
+    _default: "&7Placing blocks... &e{remaining} &7left"
+    _description: "`{remaining}` is replaced with the number of blocks left to place."
+  placement-complete: "&aBlock placement complete!"
+  misconfigured: "&4The wand you had was misconfigured and has been removed. Please contact an administrator immediately."
+  no-permission: "&4You do not have permission to use this wand."
+  still-placing: "&4Wand is still placing blocks, please wait..."
+  cooldown-active:
+    _default: "&4Please wait &c{seconds} &4seconds before using the wand again."
+    _description: "`{seconds}` is replaced with the remaining cooldown."
+  insufficient-blocks:
+    _default: "&4You need &c{needed} &4more &c{material} &4blocks."
+    _description: "`{needed}` is replaced with the missing amount and `{material}` with the block type."
+  placement-disallowed: "&4Disallowed."
+  nothing-to-undo: "&cNothing to undo!"
+  action-undone:
+    _default: "&aAction undone! &c{remaining} &aundoes remaining."
+    _description: "`{remaining}` is replaced with the number of undoes remaining."
+
+updater:
+  available: "&aAn update for BuildersWand is available! Check console for more info."

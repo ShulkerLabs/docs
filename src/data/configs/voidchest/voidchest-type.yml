@@ -1,0 +1,538 @@
+Mechanics:
+  _description: The `Mechanics` section controls the main functionality of a VoidChest.
+  block:
+    _default: CHEST
+    _type: material
+    _description: |
+      Defines the block that represents the VoidChest when placed.
+
+      Players will place and interact with the VoidChest using this block.
+    _example: "block: BARREL"
+  booster:
+    _default: 1.5
+    _type: number
+    _description: |
+      Controls the default money multiplier applied when selling items.
+
+      The final value is calculated using:
+
+      ```text
+      Item Price × Booster × Other Multipliers
+      ```
+
+      A `2.0` booster doubles the generated income.
+    _example: "booster: 2.0"
+  shift click open:
+    _default: MENU
+    _type: enum
+    _values: [MENU, CHEST, CONTAINER, NONE]
+    _description: |
+      VoidChests can perform different actions when a player interacts with them.
+
+      Controls the action performed when a player **sneaks and right-clicks** a VoidChest.
+
+      | Value | Description |
+      | --- | --- |
+      | `MENU` | Opens the VoidChest menu |
+      | `CHEST` | Opens the VoidChest storage inventory |
+      | `CONTAINER` | Opens the block inventory |
+      | `NONE` | No action is performed |
+    _example: "shift click open: MENU"
+  right click open:
+    _default: CHEST
+    _type: enum
+    _values: [MENU, CHEST, CONTAINER, NONE]
+    _description: |
+      VoidChests can perform different actions when a player interacts with them.
+
+      Controls the action performed when a player **normally right-clicks** a VoidChest.
+
+      | Value | Description |
+      | --- | --- |
+      | `MENU` | Opens the VoidChest menu |
+      | `CHEST` | Opens the VoidChest storage inventory |
+      | `CONTAINER` | Opens the block inventory |
+      | `NONE` | No action is performed |
+    _example: "right click open: CHEST"
+  enable when owner offline:
+    _default: true
+    _type: boolean
+    _description: |
+      Determines whether the VoidChest continues operating while its owner is offline.
+
+      If this option is not specified, the value from `config.yml` will be used.
+  links:
+    _default: true
+    _type: boolean
+    _description: |
+      Enables the VoidChest linking system.
+
+      When enabled, VoidChests can collect items from linked containers.
+
+      Players can connect nearby containers to the VoidChest depending on their link limit.
+    _example: "links: true"
+  prevent:
+    _description: The `prevent` section controls restrictions related to placement and interaction.
+    chest near voidchests:
+      _default: false
+      _type: boolean
+      _description: Prevents players from placing normal chests close to VoidChests.
+    voidchests near chests:
+      _default: false
+      _type: boolean
+      _description: Prevents players from placing VoidChests near normal chests.
+    placing voidchests in same chunk:
+      _default: true
+      _type: boolean
+      _description: |
+        Prevents multiple VoidChests from being placed inside the same chunk.
+
+        Useful for preventing chunk-based farming setups.
+    creative mode interaction:
+      _default: true
+      _type: boolean
+      _description: Blocks players in Creative mode from interacting with VoidChests.
+    placing other voidchests near: false
+    voidchest from exploding:
+      _default: false
+      _type: boolean
+      _description: |
+        Controls whether explosions can destroy VoidChests.
+
+        With `voidchest from exploding: true`, the VoidChest will survive explosions.
+      _example: "voidchest from exploding: true"
+  break:
+    _description: The `break` section controls what happens when a player breaks a VoidChest.
+    failed other:
+      _default: true
+      _type: boolean
+      _description: Message/action when attempting to break another player's VoidChest
+    permission deny:
+      _default: true
+      _type: boolean
+      _description: Message/action when lacking break permission
+    successful:
+      _default: true
+      _type: boolean
+      _description: Message/action when successfully breaking your own VoidChest
+    store stats:
+      _default: true
+      _type: boolean
+      _description: |
+        VoidChests can save their progress when broken. When enabled, the saved data is restored when the VoidChest is placed again.
+
+        Stores: generated money and item statistics.
+    store upgrades:
+      _default: true
+      _type: boolean
+      _description: |
+        VoidChests can save their progress when broken. When enabled, the saved data is restored when the VoidChest is placed again.
+
+        Stores: purchased upgrades.
+    store charge:
+      _default: true
+      _type: boolean
+      _description: |
+        VoidChests can save their progress when broken. When enabled, the saved data is restored when the VoidChest is placed again.
+
+        Stores: remaining fuel time. With `store charge: true`, a player can break and replace the VoidChest without losing remaining fuel.
+    drop voidchest on explosion: false
+  place:
+    _description: The `place` section controls placement-related behavior.
+    permission deny: true
+    successful: true
+    delay check:
+      _default: false
+      _type: boolean
+      _description: |
+        Adds a small delay before checking placement restrictions.
+
+        This can be useful on servers with many protection checks or integrations.
+    limit:
+      _default: 5
+      _type: integer
+      _description: |
+        Defines the maximum number of VoidChests a player can place.
+
+        With `limit: 1`, players can only have one VoidChest of this type placed at a time.
+      _example: "limit: 1"
+  auto sell:
+    _default: true
+    _type: boolean
+    _description: |
+      *Default feature — enabled automatically when a new VoidChest is created.*
+
+      Automatically sells collected items when the VoidChest processes items.
+
+      When disabled, players must manually sell items through the VoidChest menu.
+  purge items:
+    _default: true
+    _type: boolean
+    _description: |
+      *Default feature — enabled automatically when a new VoidChest is created.*
+
+      Automatically removes items that cannot be sold. Example:
+
+      - Item has no shop price
+      - Item is disabled by filters
+      - Item cannot be processed by the economy system
+  chunk collector:
+    _default: true
+    _type: boolean
+    _description: |
+      *Default feature — enabled automatically when a new VoidChest is created.*
+
+      Enables item collection from chunks.
+
+      When enabled, the VoidChest can collect dropped items depending on the configured collector mode.
+  charge:
+    _default: true
+    _type: boolean
+    _description: |
+      *Default feature — enabled automatically when a new VoidChest is created.*
+
+      Enables the VoidChest fuel system. When enabled, VoidChests require charge/fuel to operate.
+
+      If disabled:
+
+      - No fuel is consumed
+      - Charge upgrades are unavailable
+      - The VoidChest runs permanently
+  hologram:
+    _default: true
+    _type: boolean
+    _description: |
+      *Default feature — enabled automatically when a new VoidChest is created.*
+
+      Creates a hologram above the VoidChest. The hologram can display information such as:
+
+      - Owner
+      - Generated money
+      - Remaining charge
+      - Items sold
+  bank:
+    _default: false
+    _type: boolean
+    _description: |
+      *Default feature — enabled automatically when a new VoidChest is created.*
+
+      Controls where generated money is stored.
+
+      When enabled:
+
+      - Money is stored inside the VoidChest bank
+      - Players must withdraw money manually
+
+      When disabled:
+
+      - Money is sent directly to the player's balance
+
+Options:
+  _description: The `Options` section contains general VoidChest settings.
+  sell interval:
+    _default: 10
+    _type: integer (seconds)
+    _description: |
+      Defines how often the VoidChest attempts to sell items.
+
+      The value is measured in seconds. With `sell interval: 60`, the VoidChest will process selling every 60 seconds.
+    _example: "sell interval: 60"
+  profit calculator:
+    _default:
+      - "VoidChest:1"
+    _type: list of "Calculator:weight"
+    _values: [VoidChest, ShopGUIPlus, Essentials, CMI, EconomyShopGUI, DynamicShop]
+    _description: |
+      Defines which economy systems are used to calculate item prices.
+
+      | Calculator | Description |
+      | --- | --- |
+      | `VoidChest` | Uses the built-in VoidChest shop |
+      | `ShopGUIPlus` | Uses ShopGUIPlus prices |
+      | `Essentials` | Uses Essentials worth values |
+      | `CMI` | Uses CMI economy values |
+      | `EconomyShopGUI` | Uses EconomyShopGUI prices |
+      | `DynamicShop` | Uses DynamicShop prices |
+
+      **Calculator Priority** — each calculator has a priority weight. Lower numbers have higher priority.
+
+      The priority order is:
+
+      1. Lowest weight
+      2. Highest calculated profit if weights are equal
+
+      If both calculators have the same priority (e.g. `VoidChest:1` and `ShopGUIPlus:1`), VoidChest will use the calculator that provides the highest profit.
+    _example: |
+      profit calculator:
+        - "VoidChest:1"
+        - "ShopGUIPlus:2"
+  sound:
+    _description: |
+      The `sound` section controls sounds played during VoidChest actions.
+
+      Available actions depend on the configured VoidChest events.
+    place:
+      _default: 'LEVEL_UP'
+      _type: sound
+      _description: When placing a VoidChest
+    break:
+      _default: 'ANVIL_BREAK'
+      _type: sound
+      _description: When breaking a VoidChest
+    upgrade:
+      success: 'ORB_PICKUP'
+      failure: 'VILLAGER_NO'
+  links:
+    _default: 3
+    _type: integer
+    _description: |
+      Defines the maximum number of containers that can be linked to a VoidChest.
+
+      With `links: 10`, up to 10 linked containers are allowed.
+
+      If an upgrade system is enabled, upgrade limits can override this value.
+    _example: "links: 10"
+  auto sell force disable:
+    _default: false
+    _type: boolean
+    _description: |
+      These options disable specific features for all VoidChests of this type.
+
+      With `auto sell force disable: true`, auto selling is disabled permanently.
+  purge items force disable:
+    _default: false
+    _type: boolean
+    _description: When enabled, item purging cannot be used.
+  bank force disable:
+    _default: false
+    _type: boolean
+    _description: When enabled, the bank system is unavailable.
+  chunk collector:
+    _description: Controls how VoidChests collect dropped items.
+    mode:
+      _default: CHUNK
+      _type: enum
+      _values: [CHUNK, BOUNDINGBOX]
+      _description: |
+        | Mode | Description |
+        | --- | --- |
+        | `CHUNK` | Collects items from the current chunk |
+        | `BOUNDINGBOX` | Uses the range provided by upgrades |
+    force disable: false
+    transfer non sellables:
+      _default: false
+      _type: boolean
+      _description: |
+        Controls what happens with items that cannot be sold.
+
+        When enabled:
+
+        - Items are transferred instead of removed
+
+        When disabled:
+
+        - Items remain untouched or are handled normally
+    filters:
+      _default: false
+      _type: boolean
+      _description: |
+        Enables item filtering.
+
+        When enabled, players can control which items the VoidChest accepts.
+  charge:
+    _description: The `charge` section controls VoidChest fuel behavior.
+    force disable: false
+    hologram:
+      no fuel: 'No Fuel'
+    placeholder:
+      no fuel: 'No Fuel'
+    max time:
+      _default: 172800
+      _type: integer (seconds)
+      _description: |
+        Defines the maximum amount of fuel a VoidChest can store.
+
+        Value is measured in seconds. Example: `172800 seconds = 48 hours`
+    renewal time:
+      _default: 3600
+      _type: integer (seconds)
+      _description: |
+        Defines how much charge is added when refueling.
+
+        Example: `3600 seconds = 1 hour`
+    price:
+      _default: 20000
+      _type: number
+      _description: |
+        Defines the cost to recharge the VoidChest.
+
+        With `price: 50000`, players pay 50,000 currency to add charge.
+      _example: "price: 50000"
+  hologram:
+    _description: The `hologram` section controls the appearance and content of VoidChest holograms.
+    force disable: false
+    height:
+      _default: 3.9
+      _type: number
+      _description: |
+        Controls the vertical distance above the VoidChest block.
+
+        Higher values move the hologram upwards.
+    text:
+      _default:
+        - '&c&l%voidchest% VoidChest'
+        - ''
+        - '&fOwner: &c%owner%'
+        - '&fBoost: &b%booster%x'
+        - '&fMoney made: &a$%money%'
+        - '&fItems sold: &3%items_sold%'
+        - '&fItems purged: &3%items_purged%'
+        - '&7VoidChest timeleft: &e%timeleft%'
+        - '&7VoidChest charge: &e%charge_hologram%'
+      _type: list of strings
+      _description: |
+        Defines the lines displayed in the hologram.
+
+        Supports:
+
+        - Legacy color codes
+        - MiniMessage
+        - Placeholders
+
+        | Placeholder | Description |
+        | --- | --- |
+        | `%owner%` | VoidChest owner name |
+        | `%booster%` | Current booster multiplier |
+        | `%money%` | Generated money |
+        | `%items_sold%` | Total sold items |
+        | `%items_purged%` | Removed items |
+        | `%timeleft%` | Remaining charge time |
+        | `%charge_hologram%` | Charge status display |
+      _example: |
+        text:
+          - '&6%owner%'
+          - '&aMoney: %money%'
+  item:
+    _description: The `item` section controls how the VoidChest item appears when stored in inventories, dropped, or given to players.
+    drop straight to inventory:
+      _default: false
+      _type: boolean
+      _description: |
+        Controls what happens when a player breaks a VoidChest.
+
+        When enabled (`drop straight to inventory: true`), the VoidChest item is added directly to the player's inventory.
+
+        When disabled:
+
+        - The item drops naturally on the ground.
+        - Normal Minecraft item pickup rules apply.
+    name:
+      _default: '&c&l%voidchest% VoidChest'
+      _type: string
+      _description: |
+        Defines the display name of the VoidChest item.
+
+        Supports:
+
+        - Legacy color codes (`&c`, `&l`, etc.)
+        - MiniMessage formatting
+        - Placeholders
+      _example: "name: '<red><bold>Diamond VoidChest</bold></red>'"
+    lore:
+      _default:
+        - '&7Automatically sell and clear items'
+        - '&7while generating income.'
+      _type: list of strings
+      _description: |
+        Defines the lore displayed on the VoidChest item.
+
+        Supports:
+
+        - Legacy colors
+        - MiniMessage
+        - Placeholders
+      _example: |
+        lore:
+          - '&7Tier: &6Gold'
+          - '&7Multiplier: &ax2'
+    inventory custom name:
+      _default: false
+      _type: boolean
+      _description: |
+        Controls how VoidChest inventories are displayed.
+
+        Determines whether the VoidChest's custom name is used as the inventory title.
+
+        With `inventory custom name: true`, a VoidChest named `Gold VoidChest` will display `Gold VoidChest` as the inventory title.
+    inventory default name:
+      _default: "⚡ <gradient:gold:yellow><bold>%voidchest%</bold></gradient> ⚡"
+      _type: string
+      _description: |
+        Defines the default inventory title.
+
+        Supports:
+
+        - Unicode characters
+        - Legacy colors
+        - MiniMessage formatting
+      _example: |
+        inventory default name: "&6&lGold VoidChest"
+        inventory default name: "<gold><bold>Gold VoidChest</bold></gold>"
+    inventory lore:
+      _default:
+        - ""
+        - "<gradient:gold:yellow><bold>Location:</bold></gradient> <white>%location_world%</white>"
+        - "<gray>» <gold>Left-Click</gold> to open menu."
+        - "<gray>» <gold>Right-Click</gold> to open links."
+        - ""
+      _type: list of strings
+      _description: |
+        Controls the lore displayed on VoidChest inventory items.
+
+        Supports:
+
+        - Legacy colors
+        - MiniMessage
+        - Placeholders
+      _example: |
+        inventory lore:
+          - '&7Owner: &f%owner%'
+          - '&7Items sold: &a%items_sold%'
+    inventory links custom name: false
+    inventory links lore:
+      _default:
+        - ""
+        - "<gradient:gold:yellow><bold>Location:</bold></gradient>"
+        - "<gray>Click to open this link."
+        - ""
+      _type: list of strings
+      _description: |
+        Controls the appearance of linked VoidChests inside the linking menu.
+
+        The following placeholders are available:
+
+        | Placeholder | Description |
+        | --- | --- |
+        | `%location_world%` | World name |
+        | `%location_x%` | X coordinate |
+        | `%location_y%` | Y coordinate |
+        | `%location_z%` | Z coordinate |
+      _example: |
+        inventory links lore:
+          - '&7World: &f%location_world%'
+          - '&7Location: &f%x% %y% %z%'
+  disabled worlds:
+    _default:
+      - world_nether
+      - world_the_end
+    _type: list of world names
+    _description: |
+      Defines worlds where VoidChests cannot operate.
+
+      When a world is disabled:
+
+      - Players cannot place VoidChests
+      - Existing VoidChests will not function
+      - VoidChest actions are blocked
+
+      World names must exactly match the Bukkit world name. For example, `survival_world` is correct, `Survival World` is incorrect.

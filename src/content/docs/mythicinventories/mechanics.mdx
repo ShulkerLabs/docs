@@ -1,0 +1,44 @@
+---
+title: Mechanics
+description: MythicMobs mechanics added by MythicInventories.
+---
+
+## openinventory
+
+The `openinventory` mechanic is for opening an inventory for a player. Each player gets their own copy of the inventory.
+```yaml
+Skills:
+- openinventory{i=my_first_inventory} @Trigger ~onInteract
+```
+The `inventory` (or `i`) option is the ID of the inventory, and it is required. The target has to be a player with the `mythicinventories.open.<inventory_id>` permission.
+
+## openmobinventory
+
+The `openmobinventory` mechanic is for opening one of the casting mob's own inventories for a player. Check out the [mob inventories](/mythicinventories/mob-inventories/) section for more on those.
+```yaml
+Skills:
+- openmobinventory{i=my_mob_backpack} @Trigger
+```
+The `inventory` (or `i`) option is optional. If it isn't set, the mob's main inventory is opened.
+The `checkaccess` (or `ca`) option is for setting whether the mob's `Access` option should be checked, and it is `true` by default.
+
+## setmobinventory
+
+The `setmobinventory` mechanic is for giving a mob an inventory, or changing its settings, while the mob is alive.
+```yaml
+Skills:
+- setmobinventory{i=my_mob_inventory;click=SNEAK_RIGHT_CLICK;access=OWNER} @Self ~onSpawn
+```
+It takes the same options as the `MythicInventory` section in the [mob inventories](/mythicinventories/mob-inventories/) section (`inventory`, `title`, `click`, `access` and `dropitems`). All of them are optional.
+
+## setmobslot and clearmobslot
+
+The `setmobslot` and `clearmobslot` mechanics are for changing a slot in a mob's inventory.
+```yaml
+Skills:
+- setmobslot{slot=0;item=mythic:KingsCrown} @Self ~onSpawn
+- setmobslot{i=my_mob_backpack;slot=5;item=bread;amount=16} @Self
+- clearmobslot{slot=0} @Self
+```
+The `slot` option is required. The `item` option is required for `setmobslot`, and can be any material or a MythicMobs item with `mythic:`.
+The `amount` option is `1` by default. The `inventory` (or `i`) option works the same way as it does for `openmobinventory`.

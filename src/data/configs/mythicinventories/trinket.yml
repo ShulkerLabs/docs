@@ -1,0 +1,61 @@
+Trinket:
+  _description: This is a new section that you can now add to your Mythic Items.
+  skill:
+    _default: effect:particles{p=happyVillager;amount=1000;hSpread=15;ySpread=1;speed=0;yOffset=0.5} @Self
+    _type: inline skill (optional)
+    _description: |
+      As seen in the inventory item above, an inline skill that is run based on the parameters below.
+
+      Optional, leave it out (or set it to `NO_SKILL`) for a trinket that only gives attributes.
+  skill_interval:
+    _default: 60
+    _type: integer (ticks)
+    _since: "0.9.0"
+    _description: Interval, in ticks, that the above inline skill(s) should execute. Defaults to 20.
+    _note: Named `interval` before 0.9.0.
+  skill_uses:
+    _default: 10
+    _type: integer
+    _since: "0.9.0"
+    _description: The amount of times that the above skill(s) will execute before stopping. `-1` or `infinite` (the default) never runs out.
+    _note: Named `uses` before 0.9.0.
+  skill_run_out_item:
+    _default: mythic:BrokenCrown
+    _type: item (optional)
+    _since: "0.9.0"
+    _description: Optional, the item that replaces the trinket once its skill uses run out. A material, `mythic:<item>`, `AIR`, or `NONE` (the default) to keep the trinket in the slot.
+  attribute_interval:
+    _default: 20
+    _type: integer (ticks)
+    _since: "0.9.0"
+    _description: Interval, in ticks, at which attribute uses are counted down. Defaults to 20.
+  attribute_uses:
+    _default: -1
+    _type: integer
+    _since: "0.9.0"
+    _description: The amount of intervals the attributes last for. `-1` or `infinite` (the default) never runs out.
+  attribute_run_out_item:
+    _default: NONE
+    _type: item (optional)
+    _since: "0.9.0"
+    _description: |
+      Optional, works like `skill_run_out_item` but for when the attribute uses run out.
+
+      When either runs out and the trinket gets replaced, both the skill and the attributes stop.
+  initial_item_disappears:
+    _default: false
+    _type: boolean
+    _description: |
+      If `true`, the item the slot had in the MythicInventory config comes back when the trinket is taken out of the slot.
+      If `false`, the slot is left empty.
+  attributes:
+    _description: Supports all vanilla attributes (`MAX_HEALTH` or `minecraft:max_health`) and MythicMobs stats.
+    MAX_HEALTH:
+      type:
+        _default: add
+        _type: enum
+        _values: [add, subtract, multiply]
+        _description: "Supported types: `add`, `subtract`, `multiply`."
+      amount:
+        _default: 25
+        _type: number

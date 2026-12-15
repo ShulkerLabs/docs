@@ -1,0 +1,70 @@
+---
+title: Mob inventories
+description: Give MythicMobs mobs their own inventories.
+---
+
+import ConfigViewer from '~/components/config/ConfigViewer.astro';
+
+Mobs from MythicMobs can have their own inventories too, allowing players to store and take items freely.
+
+To give a mob an inventory, add a `MythicInventory` section to it in your MythicMobs mob config:
+```yaml
+PackMule:
+  Type: MULE
+  MythicInventory:
+    Inventory: my_mob_inventory
+    Title: "<gold>Pack Mule"
+    Click: SNEAK_RIGHT_CLICK
+    Access: PERMISSION
+    DropItems: true
+```
+
+## Options
+
+Click any option to see what it does.
+
+<ConfigViewer file="mythicinventories/mob" filename="MythicMobs mob › MythicInventory" prefix="mob" valueLabel="Example" />
+
+## Differences from normal inventories
+
+Inventories work a little differently when they're on a mob:
+  - click skills are cast by the mob, so `@Self` is the mob and `@Trigger` is the player who clicked
+  - every `interactable` slot is saved, so you don't need the `save` option
+
+## Example
+
+Here's an example of an inventory you could put on a mob, with a backpack that opens from one of the slots:
+```yaml
+my_mob_inventory:
+  name: "<gold>Pack Mule"
+  size: 27
+  drop_on_death: true
+  items:
+    - type: black_stained_glass_pane
+      fill_item: true
+      interactable: true
+    - type: air
+      slot: 18
+      interactable: true
+      drop_on_death: true
+    - name: "<yellow>Open Backpack"
+      type: chest
+      slot: 22
+      right_click:
+        - openmobinventory{i=my_mob_backpack} @Trigger
+    - name: "<green>Feed"
+      type: golden_carrot
+      slot: 26
+      right_click:
+        - heal{amount=10} @Self
+        - message{m="<green>Your mule looks happier!"} @Trigger
+
+my_mob_backpack:
+  name: "<gold>Pack Mule Backpack"
+  size: 54
+  drop_on_death: true
+  items:
+    - type: air
+      fill_item: true
+      interactable: true
+```

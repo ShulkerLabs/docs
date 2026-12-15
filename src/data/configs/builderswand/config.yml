@@ -1,0 +1,243 @@
+config_version:
+  _default: "1.6.0"
+  _description: Used to check if the file is outdated and needs to be updated.
+  _danger: "**Do not edit this line!**"
+
+fireWandBlockPlaceEvent:
+  _default: true
+  _type: boolean
+  _description: |
+    This isn't required for the build wand to work, but it does reduce the amount of fired events when placing blocks through the wand.
+
+    - Set to `false` if you want to handle block place event cancellations yourself and don't want extra events fired.
+    - Set to `true` if you want to allow other plugins to handle block place event cancellations (like WorldGuard or SuperiorSkyblock).
+
+fireWandPreviewEvent:
+  _default: true
+  _type: boolean
+  _description: |
+    This isn't required for the build wand to work, but it does reduce the amount of fired events when using the wand.
+
+    Set to `false` if you don't want to add extra logic to wand usage, ideal for servers with a lot of players.
+
+placementQueue:
+  _description: |
+    This can be disabled if you want blocks to be placed instantly.
+
+    If you notice a performance impact definitely enable this and adjust the `maxBlocksPerTick` value.
+  enabled:
+    _default: true
+    _type: boolean
+    _description: Whether blocks are placed through the placement queue. Disable to place blocks instantly.
+  maxBlocksPerTick:
+    _default: 20
+    _type: integer
+    _description: Global maximum placement/undo attempts per tick (1-256).
+
+destroyInvalidWands:
+  _description: |
+    Whether to automatically remove invalid wands from players' inventories.
+    An invalid wand is one that has been removed from the config or has otherwise become invalid.
+  enabled:
+    _default: false
+    _type: boolean
+    _description: Whether to automatically remove invalid wands from players' inventories.
+    _caution: This should be kept disabled until you are sure your wands are configured correctly.
+
+updater:
+  enabled:
+    _default: true
+    _type: boolean
+  checkIntervalMinutes:
+    _default: 60
+    _type: integer
+  notify:
+    console:
+      _default: true
+      _type: boolean
+    ingame:
+      _default: true
+      _type: boolean
+      _description: Players need the `builderswand.notify.update` permission to receive in-game update notifications.
+
+debug:
+  _default: false
+  _type: boolean
+  _description: Only recommended when troubleshooting issues since it can generate a lot of log spam. Defaults to `false`.
+
+wandStorage:
+  _since: "1.6.0"
+  _description: |
+    Gives each wand its own storage inventory.
+
+    Players open it by pressing the swap hands key (`F` by default) while holding a wand they have permission to use. Blocks are taken from the player's inventory first, then from the wand's storage.
+  enabled:
+    _default: true
+    _type: boolean
+    _since: "1.6.0"
+  autosave:
+    enabled:
+      _default: true
+      _type: boolean
+      _since: "1.6.0"
+    intervalSeconds:
+      _default: 300
+      _type: integer (seconds)
+      _since: "1.6.0"
+  prune:
+    _since: "1.6.0"
+    _description: Used by `/bw storage prune`.
+    staleAfterDays:
+      _default: 30
+      _type: integer (days)
+      _since: "1.6.0"
+      _description: |
+        A storage file is only ever auto-deleted if, and only if, it is both empty and hasn't been touched in at least this many days.
+
+        It never touches storages that still have items in them, those are only reported for manual review.
+
+wands:
+  _description: Each key under `wands` is a wand ID (here `my_special_wand`). The ID is used in commands (`/bw give <wand> <player>`) and permissions (`builderswand.use.<wand>`).
+  my_special_wand:
+    name:
+      _default: "&3Builders Wand"
+      _type: string
+    material:
+      _default: "BLAZE_ROD"
+      _type: material
+    lore:
+      _default:
+        - "&7A powerful wand for <blue>building!"
+        - "&7Use it <green>wisely."
+      _type: list of strings
+    wandType:
+      _default: STANDARD
+      _type: enum
+      _values: [STANDARD, STATIC]
+      _description: Defaults to `STANDARD`. Valid types are `STANDARD` & `STATIC`.
+    staticLength:
+      _default: 5
+      _type: integer
+      _description: Only used if `wandType` is `STATIC`, otherwise ignored.
+    staticWidth:
+      _default: 5
+      _type: integer
+      _description: Only used if `wandType` is `STATIC`, otherwise ignored.
+    maxSize:
+      _default: 8
+      _type: integer
+      _description: Max block search & placement size.
+    maxSizeText:
+      _default: "&3Max Size: {maxSize}"
+      _type: string
+      _description: "Text shown on the wand. `{maxSize}` is replaced with the wand's `maxSize`."
+    maxRayTraceDistance:
+      _default: 16
+      _type: integer
+      _description: Max distance that the plugin will search for a block in a given direction.
+    consumeItems:
+      _default: true
+      _type: boolean
+      _description: Whether the wand should consume items from the player's inventory when placing blocks.
+    generatePreviewOnMove:
+      _default: false
+      _type: boolean
+      _description: Whether to generate a preview (small white particles) of where blocks will be placed when the player moves.
+    undoHistorySize:
+      _default: 10
+      _type: integer
+      _description: |
+        Number of undoes to store per player for this wand, defaults to 10.
+
+        **Shift + left click** to undo a placement. Input `-1` for up to 100 actions (4096 blocks total) and `0` to disable undoing.
+    canBreakBlocksWhileCrouched:
+      _default: false
+      _type: boolean
+      _description: Whether you break blocks while crouching. Defaults to `false`, preventing accidental sensitive block breaking.
+    storageInventory:
+      _since: "1.6.0"
+      _description: The size of this wand's storage inventory. See `wandStorage`.
+      minimumLines:
+        _default: 1
+        _type: integer
+        _since: "1.6.0"
+        _description: Minimum number of scrollable lines (1 line = 9 slots).
+      maximumLines:
+        _default: 10
+        _type: integer
+        _since: "1.6.0"
+        _description: Maximum number of scrollable lines.
+    durability:
+      amount:
+        _default: 100
+        _type: integer
+      enabled:
+        _default: true
+        _type: boolean
+      text:
+        _default: "&3Durability: {durability}"
+        _type: string
+        _description: "`{durability}` is replaced with the wand's remaining durability."
+      breakSound:
+        _description: Whether to play a sound when the wand breaks.
+        enabled:
+          _default: false
+          _type: boolean
+        sound:
+          _default: ENTITY_ITEM_BREAK
+          _type: sound
+          _description: Valid sounds can be found [here](https://jd.papermc.io/paper/1.21.11/org/bukkit/Sound.html).
+        message:
+          _default: "&4Your wand broke!"
+          _type: string
+    previewParticle:
+      _description: Particle used for the placement preview.
+      _note: Paper-only.
+      particle:
+        _default: "DUST"
+        _type: particle
+        _description: Valid particle names can be found [here](https://jd.papermc.io/paper/1.21.11/org/bukkit/Particle.html).
+      options:
+        _description: Only required for certain particles.
+        color:
+          red: 0
+          green: 0
+          blue: 0
+        size:
+          _default: 1.0
+          _type: number
+      count:
+        _default: 1
+        _type: integer
+        _description: Number of particles to spawn per block in the preview.
+      offset:
+        x: 0
+        y: 0
+        z: 0
+      speed:
+        _default: 0
+        _type: number
+        _description: Speed of the particles.
+    cooldown:
+      _default: 2
+      _type: integer
+      _description: In seconds.
+    craftable:
+      _default: false
+      _type: boolean
+      _description: Whether this wand can be used in crafting recipes as an ingredient.
+    blockedMaterials:
+      _default: [BEDROCK, BARRIER]
+      _type: list of materials
+    craftingRecipe:
+      enabled:
+        _default: false
+        _type: boolean
+      shape:
+        _default: [" E ", " S ", " S "]
+        _type: list of strings
+        _description: If this is larger than 3x3, an error will be thrown.
+      ingredients:
+        _description: Ensure the ingredients listed here are valid materials.
+        E: EMERALD
+        S: STICK

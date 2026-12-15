@@ -1,0 +1,81 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+
+interface Props {
+	title: string;
+	description: string;
+	href: string;
+	icon: StarlightIcon;
+	by?: string;
+}
+
+const { title, description, href, icon, by } = Astro.props;
+---
+
+<a class="project-card not-content" href={href}>
+	<span class="icon"><Icon name={icon} size="1.5rem" /></span>
+	<span class="body">
+		<span class="title">{title}</span>
+		<span class="desc">{description}</span>
+		{by && <span class="by">by {by}</span>}
+	</span>
+	<Icon name="right-arrow" class="arrow" size="1.25rem" />
+</a>
+
+<style>
+	.project-card {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-black);
+		text-decoration: none;
+		color: inherit;
+		transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+	}
+	.project-card:hover {
+		border-color: var(--sl-color-accent);
+		transform: translateY(-2px);
+		box-shadow: 0 6px 24px -12px var(--sl-color-accent);
+	}
+	.icon {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 0.6rem;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		flex: 1;
+	}
+	.title {
+		font-weight: 600;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-white);
+	}
+	.desc {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		line-height: 1.4;
+	}
+	.by {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.arrow {
+		color: var(--sl-color-gray-3);
+		flex-shrink: 0;
+	}
+	.project-card:hover .arrow {
+		color: var(--sl-color-accent-high);
+	}
+</style>

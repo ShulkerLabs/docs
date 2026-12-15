@@ -1,0 +1,81 @@
+---
+import { Aside, Code } from '@astrojs/starlight/components';
+import type { ConfigNode } from './data';
+
+interface Props {
+	node: ConfigNode;
+	valueLabel?: string;
+}
+
+const { node, valueLabel = 'Default' } = Astro.props;
+const hasInfo =
+	!!node.description || !!node.type || !!node.since || !!node.values || node.callouts.length > 0 || !!node.example;
+const isSection = node.children.length > 0;
+const needsQuotes = /[:#{}\[\],&*?|<>=!%@`'"]|^\s|\s$|^[-]/.test(node.key) || node.key === '';
+const keyText = needsQuotes ? JSON.stringify(node.key) : node.key;
+---
+
+<li class="cfg-item" id={node.id} data-section={isSection ? '' : undefined}>
+	{
+		hasInfo ? (
+			<details class="cfg-entry">
+				<summary class="cfg-line" title="Click for details"><span class="cfg-key">{keyText}</span><span class="cfg-colon">:</span>{node.defaultInline !== undefined && <span class="cfg-value">{' ' + node.defaultInline}</span>}{node.defaultBlock && <span class="cfg-block">{node.defaultBlock}</span>}</summary>
+				<div class="cfg-info">
+					<div class="cfg-info-head">
+						<code class="cfg-path">{node.path}</code>
+						{node.type && <span class="cfg-badge">{node.type}</span>}
+						{node.since && <span class="cfg-badge">Since {node.since}</span>}
+						<a class="cfg-link" href={`#${node.id}`} aria-label={`Link to ${node.path}`} title="Copy link to this option">
+							#
+						</a>
+					</div>
+					{node.description && <div class="cfg-desc" set:html={node.description} />}
+					{(node.hasDefault || node.values) && (
+						<dl class="cfg-meta">
+							{node.hasDefault && !node.defaultBlock && (
+								<>
+									<dt>{valueLabel}</dt>
+									<dd>
+										<code>{node.defaultInline === '' ? '(empty)' : node.defaultInline}</code>
+									</dd>
+								</>
+							)}
+							{node.values && (
+								<>
+									<dt>Values</dt>
+									<dd class="cfg-values">
+										{node.values.map((v) => (
+											<span class="cfg-chip" set:html={v} />
+										))}
+									</dd>
+								</>
+							)}
+						</dl>
+					)}
+					{node.callouts.map((c) => (
+						<Aside type={c.type}>
+							<Fragment set:html={c.html} />
+						</Aside>
+					))}
+					{node.example && (
+						<div class="cfg-example">
+							<span class="cfg-example-label">Example</span>
+							<Code code={node.example} lang="yaml" />
+						</div>
+					)}
+				</div>
+			</details>
+		) : (
+			<div class="cfg-line cfg-plain"><span class="cfg-key">{keyText}</span><span class="cfg-colon">:</span>{node.defaultInline !== undefined && <span class="cfg-value">{' ' + node.defaultInline}</span>}{node.defaultBlock && <span class="cfg-block">{node.defaultBlock}</span>}</div>
+		)
+	}
+	{
+		isSection && (
+			<ul class="cfg-children">
+				{node.children.map((child) => (
+					<Astro.self node={child} valueLabel={valueLabel} />
+				))}
+			</ul>
+		)
+	}
+</li>

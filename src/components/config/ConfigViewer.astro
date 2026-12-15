@@ -1,0 +1,290 @@
+---
+import ConfigNodeView from './ConfigNode.astro';
+import { loadConfig } from './data';
+
+interface Props {
+	file: string;
+	filename?: string;
+	prefix?: string;
+	valueLabel?: string;
+}
+
+const { file, filename, prefix = '', valueLabel = 'Default' } = Astro.props;
+const nodes = loadConfig(file, prefix);
+---
+
+<cfg-viewer class="cfg not-content">
+	<div class="cfg-toolbar">
+		<span class="cfg-filename">{filename ?? file.split('/').pop() + '.yml'}</span>
+		<span class="cfg-hint">Click an option to see what it does</span>
+		<span class="cfg-actions">
+			<button type="button" data-cfg="expand">Expand all</button>
+			<button type="button" data-cfg="collapse">Collapse all</button>
+		</span>
+	</div>
+	<ul class="cfg-tree">
+		{nodes.map((n) => <ConfigNodeView node={n} valueLabel={valueLabel} />)}
+	</ul>
+</cfg-viewer>
+
+<script>
+	class CfgViewer extends HTMLElement {
+		connectedCallback() {
+			this.querySelector('[data-cfg="expand"]')?.addEventListener('click', () => this.setAll(true));
+			this.querySelector('[data-cfg="collapse"]')?.addEventListener('click', () => this.setAll(false));
+			this.querySelectorAll<HTMLAnchorElement>('.cfg-link').forEach((a) =>
+				a.addEventListener('click', () => {
+					const url = new URL(a.href, location.href).toString();
+					navigator.clipboard?.writeText(url).then(() => {
+						a.dataset.copied = '';
+						setTimeout(() => delete a.dataset.copied, 1200);
+					});
+				}),
+			);
+		}
+		setAll(open: boolean) {
+			this.querySelectorAll('details.cfg-entry').forEach((d) => ((d as HTMLDetailsElement).open = open));
+		}
+	}
+	customElements.define('cfg-viewer', CfgViewer);
+
+	function openFromHash() {
+		const id = decodeURIComponent(location.hash.slice(1));
+		if (!id) return;
+		const item = document.getElementById(id);
+		if (!item || !item.classList.contains('cfg-item')) return;
+		const details = item.querySelector(':scope > details.cfg-entry') as HTMLDetailsElement | null;
+		if (details) details.open = true;
+		document.querySelectorAll('.cfg-item[data-target]').forEach((el) => el.removeAttribute('data-target'));
+		item.setAttribute('data-target', '');
+		item.scrollIntoView({ block: 'center' });
+	}
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
+</script>
+
+<style is:global>
+	.cfg {
+		display: block;
+		margin-block: 1.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+		font-size: var(--sl-text-sm);
+		overflow: hidden;
+	}
+	.cfg-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+		padding: 0.5rem 0.75rem;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-gray-6);
+	}
+	.cfg-filename {
+		font-family: var(--sl-font-mono);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+	.cfg-hint {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+	}
+	.cfg-actions {
+		margin-inline-start: auto;
+		display: flex;
+		gap: 0.5rem;
+	}
+	.cfg-actions button {
+		font: inherit;
+		font-size: var(--sl-text-xs);
+		padding: 0.3rem 0.7rem;
+		min-height: 2rem;
+		border-radius: var(--radius-control);
+		border: 1px solid var(--sl-color-gray-4);
+		background: transparent;
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+	.cfg-actions button:hover {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-accent-high);
+	}
+	.cfg ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.cfg-tree {
+		padding: 0.5rem 0 !important;
+		font-family: var(--sl-font-mono);
+		overflow-x: auto;
+	}
+	.cfg-children {
+		padding-inline-start: 2ch !important;
+		border-inline-start: 1px dashed var(--sl-color-gray-5);
+		margin-inline-start: calc(0.75rem + 0.5ch) !important;
+	}
+	.cfg-tree > .cfg-item > .cfg-children {
+		margin-inline-start: calc(0.75rem + 0.5ch) !important;
+	}
+	.cfg-line {
+		display: block;
+		padding: 0.05rem 0.75rem;
+		line-height: 1.7;
+		white-space: pre;
+		color: var(--sl-color-gray-2);
+	}
+	summary.cfg-line {
+		cursor: pointer;
+		list-style: none;
+		border-radius: 0.25rem;
+	}
+	summary.cfg-line::-webkit-details-marker {
+		display: none;
+	}
+	summary.cfg-line:hover,
+	details[open] > summary.cfg-line {
+		background: var(--sl-color-accent-low);
+	}
+	summary.cfg-line .cfg-key {
+		color: var(--sl-color-accent-high);
+		text-decoration: underline dotted;
+		text-underline-offset: 0.25em;
+	}
+	.cfg-plain .cfg-key {
+		color: var(--sl-color-white);
+	}
+	.cfg-value {
+		color: var(--sl-color-gray-1);
+	}
+	.cfg-block {
+		display: block;
+		padding-inline-start: 2ch;
+		color: var(--sl-color-gray-1);
+	}
+	.cfg-item[data-target] > details > summary.cfg-line {
+		outline: 2px solid var(--sl-color-accent);
+	}
+	.cfg-info {
+		font-family: var(--sl-font);
+		white-space: normal;
+		margin: 0.25rem 0.75rem 0.75rem;
+		padding: 0.75rem 1rem;
+		border-inline-start: 3px solid var(--sl-color-accent);
+		border-radius: 0 0.375rem 0.375rem 0;
+		background: var(--sl-color-black);
+		color: var(--sl-color-gray-2);
+		max-width: 48rem;
+	}
+	.cfg-info-head {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 0.5rem;
+	}
+	.cfg-path {
+		font-family: var(--sl-font-mono);
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-white);
+		word-break: break-all;
+	}
+	.cfg-badge {
+		font-size: var(--sl-text-2xs, 0.7rem);
+		padding: 0 0.5rem;
+		border-radius: 0.25rem;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+		border: 1px solid var(--sl-color-accent);
+	}
+	.cfg-link {
+		margin-inline-start: auto;
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+		font-family: var(--sl-font-mono);
+	}
+	.cfg-link:hover {
+		color: var(--sl-color-accent-high);
+	}
+	.cfg-link[data-copied]::after {
+		content: ' copied!';
+		font-family: var(--sl-font);
+		font-size: var(--sl-text-xs);
+	}
+	.cfg-desc > * + * {
+		margin-top: 0.5rem;
+	}
+	.cfg-desc ul,
+	.cfg-desc ol {
+		list-style: disc;
+		padding-inline-start: 1.25rem !important;
+	}
+	.cfg-desc ol {
+		list-style: decimal;
+	}
+	.cfg-desc table {
+		border-collapse: collapse;
+		font-size: var(--sl-text-xs);
+	}
+	.cfg-desc th,
+	.cfg-desc td {
+		border: 1px solid var(--sl-color-gray-5);
+		padding: 0.2rem 0.5rem;
+		text-align: start;
+	}
+	.cfg-desc a {
+		color: var(--sl-color-accent-high);
+	}
+	.cfg-info code {
+		font-family: var(--sl-font-mono);
+		font-size: 0.9em;
+		background: var(--sl-color-gray-6);
+		padding: 0.05rem 0.3rem;
+		border-radius: 0.25rem;
+	}
+	.cfg-meta {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.25rem 1rem;
+		margin-top: 0.75rem;
+		font-size: var(--sl-text-xs);
+	}
+	.cfg-meta dt {
+		color: var(--sl-color-gray-3);
+		font-weight: 600;
+	}
+	.cfg-meta dd {
+		margin: 0;
+	}
+	.cfg-values {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+	}
+	.cfg-chip {
+		font-family: var(--sl-font-mono);
+		padding: 0 0.4rem;
+		border-radius: 0.25rem;
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+	}
+	.cfg-chip code {
+		background: none;
+		padding: 0;
+	}
+	.cfg-info .starlight-aside {
+		margin-top: 0.75rem;
+		font-size: var(--sl-text-xs);
+	}
+	.cfg-example {
+		margin-top: 0.75rem;
+	}
+	.cfg-example-label {
+		display: block;
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		color: var(--sl-color-gray-3);
+		margin-bottom: 0.25rem;
+	}
+</style>

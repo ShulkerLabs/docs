@@ -1,0 +1,11 @@
+debug:
+  _default: false
+  _type: boolean
+  _description: The `debug` option is unused at the moment in the code and is awaiting future implementation for when, and if, issues arise.
+action-on-excess:
+  _default: drop
+  _type: enum
+  _values: [drop, remove]
+  _description: |
+    The `action-on-excess` option simply allows you to specify whether excess banned items should be dropped onto the ground (default behavior) or if they should be outright removed.
+  _tip: Drop works best, is most natural, and is the option tested most thoroughly.

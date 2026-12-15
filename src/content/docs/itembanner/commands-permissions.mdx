@@ -1,0 +1,30 @@
+---
+title: Commands & permissions
+description: ItemBanner commands and permission nodes.
+---
+
+## Commands
+
+Core command: `/itembanner` (alias `/ib`)
+
+| Subcommand | Description |
+| --- | --- |
+| `/ib add <material> <quantity>` | Adds the specified material with the specified max quantity. Set to 0 for the material to be completely banned. |
+| `/ib bypass` | Toggleable item restriction bypass. |
+| `/ib check <material>` | Checks to see if the specified material is on the banned item list, and if so, what the maximum quantity is. |
+| `/ib list` | Lists current banned items. |
+| `/ib modify <material> <quantity>` | Modifies an existing quantity entry in the banned item list, for when you need to increase or decrease the allowed maximum amount of a certain material. |
+| `/ib reload` | Reloads plugin files. |
+| `/ib remove <material>` | Removes the specified material from the banned item list. |
+
+## Permission nodes
+
+- `itembanner.admin`
+- `itembanner.command`
+- `itembanner.command.add`
+- `itembanner.command.bypass`
+- `itembanner.command.check`
+- `itembanner.command.list`
+- `itembanner.command.modify`
+- `itembanner.command.reload`
+- `itembanner.command.remove`

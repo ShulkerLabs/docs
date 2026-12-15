@@ -1,0 +1,53 @@
+---
+title: Options
+description: Every MythicInventories inventory and item option.
+---
+
+import ConfigViewer from '~/components/config/ConfigViewer.astro';
+
+Click any option to see what it does. Values shown are from the example in [Usage](/mythicinventories/usage/).
+
+## Inventory options
+
+<ConfigViewer file="mythicinventories/inventory" filename="my_inventories.yml" prefix="inv" valueLabel="Example" />
+
+## Item options
+
+Each entry in an inventory's `items` list supports these options:
+
+<ConfigViewer file="mythicinventories/item" filename="items: - …" prefix="item" valueLabel="Example" />
+
+Items can also carry any of Minecraft's [data components](/mythicinventories/item-components/).
+
+## Trinkets
+
+The `trinket` option is for setting a slot as a trinket slot. This makes MythicInventories treat items that are already filled in this slot, or are put into this slot by a player, as a trinket item. Trinkets are currently only supported for items from MythicMobs, as defined through a configuration section within the item itself.
+
+```yaml title="Example MythicMobs item for Trinkets"
+KingsCrown:
+  Id: GOLDEN_HELMET
+  Display: '&dCrown of the King'
+  Lore:
+    - '&6A kingly crown!'
+  Trinket:
+    skill: effect:particles{p=happyVillager;amount=1000;hSpread=15;ySpread=1;speed=0;yOffset=0.5} @Self
+    skill_interval: 60
+    skill_uses: 10
+    skill_run_out_item: mythic:BrokenCrown
+    attribute_interval: 20
+    attribute_uses: -1
+    attribute_run_out_item: NONE
+    initial_item_disappears: false
+    attributes:
+      MAX_HEALTH:
+        type: add
+        amount: 25
+```
+
+Click any option to see what it does.
+
+<ConfigViewer file="mythicinventories/trinket" filename="MythicMobs item › Trinket" prefix="trinket" valueLabel="Example" />
+
+:::caution
+Do keep in mind that the above is *not* what should be added to any item within MythicInventories inventory configuration, but instead inside any valid MythicMobs item within the MythicMobs plugin folder. As defined in the inventory section at the top, you can place this in any slot that has the interactable option enabled, but *no skills will run, and no attributes will be applied to the player*.
+:::

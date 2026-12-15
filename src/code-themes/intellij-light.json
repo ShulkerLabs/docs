@@ -1,0 +1,34 @@
+{
+  "name": "intellij-light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#ffffff",
+    "editor.foreground": "#080808",
+    "editorLineNumber.foreground": "#818594",
+    "editor.selectionBackground": "#a6d2ff",
+    "titleBar.activeBackground": "#f7f8fa",
+    "titleBar.activeForeground": "#000000",
+    "titleBar.border": "#ebecf0",
+    "tab.activeBackground": "#ffffff",
+    "tab.activeForeground": "#000000",
+    "tab.activeBorderTop": "#3574f0",
+    "editorGroupHeader.tabsBackground": "#f7f8fa",
+    "editorGroupHeader.tabsBorder": "#ebecf0",
+    "terminal.background": "#ffffff",
+    "terminal.foreground": "#080808"
+  },
+  "tokenColors": [
+    { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#6b6b6b", "fontStyle": "italic" } },
+    { "scope": ["string", "string.quoted", "string.unquoted.plain.out.yaml", "string.unquoted.block.yaml"], "settings": { "foreground": "#067d17" } },
+    { "scope": ["constant.numeric", "constant.numeric.integer", "constant.numeric.float"], "settings": { "foreground": "#1750eb" } },
+    { "scope": ["constant.language", "constant.language.boolean", "constant.language.null"], "settings": { "foreground": "#0033b3" } },
+    { "scope": ["keyword", "storage", "storage.type", "storage.modifier"], "settings": { "foreground": "#0033b3" } },
+    { "scope": ["entity.name.tag", "entity.name.tag.yaml", "support.type.property-name", "meta.object-literal.key"], "settings": { "foreground": "#0033b3" } },
+    { "scope": ["entity.name.function", "support.function"], "settings": { "foreground": "#00627a" } },
+    { "scope": ["entity.name.type", "entity.name.class", "support.class"], "settings": { "foreground": "#000000" } },
+    { "scope": ["variable", "variable.other"], "settings": { "foreground": "#080808" } },
+    { "scope": ["variable.other.constant", "entity.other.attribute-name"], "settings": { "foreground": "#871094" } },
+    { "scope": ["punctuation", "meta.brace"], "settings": { "foreground": "#080808" } },
+    { "scope": ["markup.heading"], "settings": { "foreground": "#0033b3", "fontStyle": "bold" } }
+  ]
+}

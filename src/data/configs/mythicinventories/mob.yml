@@ -1,0 +1,45 @@
+MythicInventory:
+  _since: "0.9.0"
+  _description: Add this section to a mob in your MythicMobs mob config.
+  Inventory:
+    _default: my_mob_inventory
+    _type: string (required)
+    _description: |
+      The `Inventory` option is for setting which inventory the mob uses. It is required.
+  Title:
+    _default: "<gold>Pack Mule"
+    _type: string (optional)
+    _description: |
+      The `Title` option is for setting the name of the inventory for this mob. It is optional, and defaults to the `name` of the above input inventory.
+  Click:
+    _default: SNEAK_RIGHT_CLICK
+    _type: enum (optional)
+    _values: [NONE, RIGHT_CLICK, SNEAK_RIGHT_CLICK, ANY_RIGHT_CLICK]
+    _description: |
+      The `Click` option is for setting how players can open the inventory by clicking on the mob.
+      It is `NONE` by default, which means it can only be opened with the `openmobinventory` mechanic.
+
+      Valid values are as follows:
+
+      - `NONE`
+      - `RIGHT_CLICK`
+      - `SNEAK_RIGHT_CLICK`
+      - `ANY_RIGHT_CLICK`
+  Access:
+    _default: PERMISSION
+    _type: enum (optional)
+    _values: [ANYONE, PERMISSION, OWNER]
+    _description: |
+      The `Access` option is for setting who can open the mob's inventories. It is `PERMISSION` by default, and is optional.
+
+      Valid values are as follows:
+
+      - `ANYONE`
+      - `PERMISSION`, which needs `mythicinventories.mob.<inventory_id>`
+      - `OWNER`
+  DropItems:
+    _default: true
+    _type: boolean (optional)
+    _description: |
+      The `DropItems` option is for setting whether the mob drops items from its inventories when it dies.
+      It is `true` by default, and is optional. Which items actually drop is decided by the `drop_on_death` option in the inventory itself.
